@@ -135,3 +135,17 @@
   addEventListener('load', () => { sizeHS(); onScroll(); });
   sizeHS(); onScroll();
 })();
+
+/* web mockup: scroll the full page shot on hover / tap */
+(() => {
+  const view = document.getElementById('webView');
+  if (!view) return;
+  const shot = view.querySelector('img');
+  const go = on => {
+    const d = shot.offsetHeight - view.offsetHeight;
+    shot.style.transform = on && d > 0 ? `translateY(${-d}px)` : 'none';
+  };
+  view.addEventListener('mouseenter', () => go(true));
+  view.addEventListener('mouseleave', () => go(false));
+  view.addEventListener('click', () => go(!shot.style.transform || shot.style.transform === 'none'));
+})();
