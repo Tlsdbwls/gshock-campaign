@@ -136,16 +136,57 @@
   sizeHS(); onScroll();
 })();
 
-/* web mockup: scroll the full page shot on hover / tap */
+/* web & mobile mockups: slide through once as a demo when they come into view,
+   then hand control to the visitor (mouse wheel / trackpad / touch / keys) */
 (() => {
-  const view = document.getElementById('webView');
-  if (!view) return;
-  const shot = view.querySelector('img');
-  const go = on => {
-    const d = shot.offsetHeight - view.offsetHeight;
-    shot.style.transform = on && d > 0 ? `translateY(${-d}px)` : 'none';
+  const views = [...document.querySelectorAll('.demo-scroll')];
+  if (!views.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  const tween = (el, to, ms, state) => new Promise(done => {
+    const from = el.scrollTop, t0 = performance.now();
+    const step = now => {
+      if (state.stopped) return done();
+      const p = Math.min(1, (now - t0) / ms);
+      el.scrollTop = from + (to - from) * ease(p);
+      p < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+
+  const live = (el, state) => {
+    state.stopped = true;
+    el.closest('.lt-wrap')?.classList.add('is-live');
   };
-  view.addEventListener('mouseenter', () => go(true));
-  view.addEventListener('mouseleave', () => go(false));
-  view.addEventListener('click', () => go(!shot.style.transform || shot.style.transform === 'none'));
+
+  const demo = async (el, delay) => {
+    const state = { stopped: false };
+    const stop = () => {
+      state.stopped = true;
+      el.closest('.lt-wrap')?.classList.add('is-live', 'is-touched');
+    };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev =>
+      el.addEventListener(ev, stop, { passive: true, once: true }));
+    if (reduce) return live(el, state);
+    await wait(delay);
+    const max = el.scrollHeight - el.clientHeight;
+    if (state.stopped || max <= 0) return live(el, state);
+    const down = Math.min(5200, Math.max(1400, max * 3));   // longer pages slide longer
+    await tween(el, max, down, state);
+    if (!state.stopped) await wait(700);
+    if (!state.stopped) await tween(el, 0, Math.min(1800, down * .45), state);
+    live(el, state);
+  };
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const img = e.target.querySelector('img');
+    const delay = 400 + views.indexOf(e.target) * 250;
+    const run = () => demo(e.target, delay);
+    img && !img.complete ? img.addEventListener('load', run, { once: true }) : run();
+  }), { threshold: .45 });
+  views.forEach(v => io.observe(v));
 })();
