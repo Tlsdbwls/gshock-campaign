@@ -270,3 +270,40 @@ document.querySelectorAll('.rl-media video').forEach(v => {
   const bar = v.parentElement.querySelector('.rl-prog i');
   v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
 });
+
+/* moodboard: drifts on its own; grab and fling it, it glides with inertia */
+(() => {
+  const strip = document.querySelector('.mood-strip'), track = document.getElementById('moodTrack');
+  if (!strip || !track) return;
+  [...track.children].forEach(img => { const c = img.cloneNode(); c.alt = ''; c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+  track.querySelectorAll('img').forEach(i => { i.draggable = false; });
+  const auto = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : -0.45; // px per frame (60fps)
+  let x = 0, v = auto, dragging = false, lastX = 0, lastT = 0, visible = true, prev = performance.now();
+  const half = () => track.scrollWidth / 2;
+  const wrap = () => { const h = half(); if (h) { x %= h; if (x > 0) x -= h; } };
+  const frame = now => {
+    const dt = Math.min((now - prev) / 16.67, 3); prev = now;
+    if (!dragging && visible) {
+      v += (auto - v) * 0.04 * dt;          // fling slowly settles back to the drift speed
+      x += v * dt; wrap();
+    }
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(strip);
+  strip.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX; lastT = performance.now(); v = 0;
+    strip.setPointerCapture(e.pointerId); strip.classList.add('grabbing');
+  });
+  strip.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(), dx = e.clientX - lastX;
+    x += dx; wrap();
+    v = dx / Math.max((now - lastT) / 16.67, 1) * 0.9 + v * 0.1;
+    lastX = e.clientX; lastT = now;
+  });
+  const end = () => { if (!dragging) return; dragging = false; strip.classList.remove('grabbing'); if (performance.now() - lastT > 80) v = 0; };
+  strip.addEventListener('pointerup', end);
+  strip.addEventListener('pointercancel', end);
+})();

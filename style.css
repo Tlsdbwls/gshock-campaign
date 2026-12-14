@@ -589,17 +589,8 @@ body.ready .hero-title .line>span{transform:none}
 
 /* moodboard */
 .mood-sec .display.sm{margin-bottom:clamp(40px,5vw,72px)}
-.mood{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:start}
-.mood-col{display:flex;flex-direction:column;gap:6px}
-.mood img{width:100%;object-fit:cover;display:block}
-.mood .r45{aspect-ratio:4/5}
-.mood .r11{aspect-ratio:1}
-.mood .r43{aspect-ratio:4/3;object-position:50% 52%}
 @media (max-width:640px){
-  .mood{grid-template-columns:1fr 1fr}
-  .mood-col{display:contents}
 }
-.mood .r-c{object-position:50% 52%}
 
 /* nav: hidden while scrolling down, logo stays in a small dark chip */
 .nav-logo{transition:background .4s,padding .4s,margin .4s;border-radius:999px}
@@ -614,3 +605,9 @@ body.ready .hero-title .line>span{transform:none}
   .why .why-img{order:-1}
   .why .camp-text p:last-child{margin-bottom:0}
 }
+
+/* moodboard: one seamless row of 4:5 photos; JS drives the drift and drag */
+.mood-strip{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.mood-strip.grabbing{cursor:grabbing}
+.mood-track{display:flex;width:max-content;will-change:transform}
+.mood-track img{flex:none;height:clamp(240px,26vw,380px);aspect-ratio:4/5;width:auto;object-fit:cover;display:block;pointer-events:none}
