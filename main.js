@@ -6,7 +6,8 @@
 
   /* animated marks: swap <use> for a real path so stroke-draw (pathLength) works */
   const d = $('#markPath').getAttribute('d');
-  $$('use.draw, use.lm-path, use.c-form').forEach(u => {
+  $$('path[data-mark]').forEach(p => { p.setAttribute('d', d); p.setAttribute('fill-rule', 'evenodd'); });
+  $$('use.draw, use.c-form').forEach(u => {
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', d); p.setAttribute('fill-rule', 'evenodd');
     p.setAttribute('pathLength', '1'); p.setAttribute('class', u.getAttribute('class'));
@@ -59,12 +60,42 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
+  /* symbol motion (draft E): draw -> charge -> strike (TOUGH) -> thrust (FREE) */
+  const symLines = $$('.sym-line span');
+  if (!reduce) symLines.forEach(s => s.style.opacity = 0);
+  const runSymbol = el => {
+    const q = s => $(s, el), qa = s => $$(s, el);
+    [...el.getAnimations({ subtree: true }), ...symLines.flatMap(s => s.getAnimations())].forEach(a => a.cancel());
+    if (reduce) { q('.e-line').style.strokeDashoffset = 0; q('.e-fill').style.clipPath = 'none'; return; }
+    const T = 3400, inE = 'cubic-bezier(.6,0,1,.4)', outE = 'cubic-bezier(.1,.9,.2,1)';
+    const A = (e, kf, dur, delay, easing = 'linear') => e.animate(kf, { duration: dur, delay, easing, fill: 'both' });
+    const tl = (e, fr) => e.animate(fr.map(([t, p, ez]) => ({ ...p, offset: t / T, easing: ez || 'linear' })), { duration: T, fill: 'both' });
+    const shake = (e, delay, dur, amp) => { const k = []; for (let i = 0; i <= 10; i++) { const a = amp * (1 - i / 10); k.push({ transform: i === 10 ? 'none' : `translate(${(Math.random() * 2 - 1) * a}px,${(Math.random() * 2 - 1) * a}px) rotate(${(Math.random() * 2 - 1) * a * .04}deg)` }); } e.animate(k, { duration: dur, delay }); };
+    /* 1. draw  2. charge (fill wipes left -> right) */
+    A(q('.e-line'), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 780, 60, 'cubic-bezier(.65,0,.35,1)');
+    A(q('.e-fill'), [{ clipPath: 'inset(-5% 105% -5% -5%)' }, { clipPath: 'inset(-5% -5% -5% -5%)' }], 240, 840, 'cubic-bezier(.7,0,.3,1)');
+    /* 3. strike  4. thrust */
+    tl(q('.e-sym'), [
+      [0, { transform: 'none' }], [1080, { transform: 'scale(1)' }, 'cubic-bezier(.2,.9,.3,1.6)'],
+      [1260, { transform: 'scale(1.2)' }, 'ease-in-out'], [1460, { transform: 'scale(.96)' }, 'ease-in-out'], [1600, { transform: 'scale(1)' }],
+      [1900, { transform: 'scale(1)' }, inE], [2060, { transform: 'translateX(-10%) scale(.88,1.07)' }, outE],
+      [2300, { transform: 'translateX(28%) scale(1.12,.92)' }, 'cubic-bezier(.4,0,.2,1)'], [2700, { transform: 'translateX(0) scale(1)' }], [T, { transform: 'none' }],
+    ]);
+    A(q('.e-flash'), [{ opacity: 0 }, { opacity: .85, offset: .12 }, { opacity: 0 }], 360, 1080);
+    shake(q('.e-cam'), 1080, 420, 16);
+    qa('.e-ring').forEach((r, i) => A(r, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: .9, transform: 'scale(.9)', offset: .01 }, { opacity: 0, transform: 'scale(3.2)' }], 700, 1080 + i * 120, outE));
+    qa('.e-echo').forEach((e, i) => A(e, [{ opacity: 0, transform: 'translateX(24%)' }, { opacity: .7, transform: 'translateX(24%)', offset: .01 }, { opacity: 0, transform: `translateX(${90 + i * 60}%) scale(${1.04 + i * .06})` }], 600, 2120 + i * 60, outE));
+    qa('.e-bar').forEach((b, i) => A(b, [{ opacity: 1, transform: 'translateX(-110%)' }, { opacity: 0, transform: 'translateX(300%)' }], 460, 2080 + i * 28, outE));
+    if (symLines[0]) A(symLines[0], [{ opacity: 0, transform: 'translateY(40%)' }, { opacity: 1, transform: 'none' }], 320, 1100, outE);
+    if (symLines[1]) A(symLines[1], [{ opacity: 0, transform: 'translateX(-24px) skewX(-12deg)' }, { opacity: 1, transform: 'none' }], 420, 2180, outE);
+  };
+
   /* motion stages: play once on view, replay on button */
   const steps = $$('#consSteps li');
   const stepAt = [0, 1.0, 1.8, 2.9, 4.1];
   let timers = [];
   const players = {
-    logoStage: el => { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); },
+    logoStage: runSymbol,
     consStage: el => {
       timers.forEach(clearTimeout); timers = [];
       el.classList.remove('play', 'done'); steps.forEach(s => s.classList.remove('on'));
@@ -96,7 +127,7 @@
   const hs = $('#hscroll'), track = $('#hsTrack');
   const sections = $$('main section[id]');
   const links = $$('.nav-links a');
-  let hsDist = 0;
+  let hsDist = 0, lastY = scrollY;
   const wide = () => innerWidth > 640;
   const sizeHS = () => {
     if (!wide()) { hs.style.height = ''; track.style.transform = ''; return; }
@@ -108,6 +139,10 @@
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
     nav.classList.toggle('solid', y > 40);
+    /* scrolling down hides the menu (logo stays); scrolling up brings it back */
+    const dy = y - lastY;
+    if (y < 120 || innerWidth <= 1024) { nav.classList.remove('hide'); lastY = y; }
+    else if (Math.abs(dy) > 8) { nav.classList.toggle('hide', dy > 0); lastY = y; }
     if (!reduce) {
       if (y < innerHeight * 1.2) heroImg.style.transform = `translateY(${y * -0.12}px) scale(${1 + y * 0.00012})`;
       parallax.forEach(img => {
@@ -190,3 +225,48 @@
   }), { threshold: .45 });
   views.forEach(v => io.observe(v));
 })();
+
+/* instagram mockup: profile tabs + reels play while visible */
+(() => {
+  const tabs = document.querySelectorAll('.ig-tabs button[data-tab]');
+  const panels = document.querySelectorAll('.ig-panels [data-panel]');
+  const sync = () => {
+    document.querySelectorAll('.share video').forEach(v => {
+      const on = v.dataset.inview === '1' && !v.closest('[hidden]');
+      if (on) { v.play().catch(() => {}); } else { v.pause(); }
+    });
+  };
+  tabs.forEach(t => t.addEventListener('click', () => {
+    if (t.disabled) return;
+    tabs.forEach(b => { b.classList.toggle('on', b === t); b.setAttribute('aria-selected', b === t); });
+    panels.forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+    sync();
+  }));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { e.target.dataset.inview = e.isIntersecting ? '1' : '0'; });
+    sync();
+  }, { threshold: .25 });
+  document.querySelectorAll('.share video').forEach(v => io.observe(v));
+})();
+
+/* instagram: three feed posts shown as light cards (dark header + 4:5 photo) */
+(() => {
+  const wrap = document.getElementById('igPosts');
+  if (!wrap) return;
+  const ver = '<svg class="v" viewBox="0 0 40 40"><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>';
+  const feed = [...document.querySelectorAll('[data-panel="grid"] img')];
+  [0, 4, 5].forEach(i => {
+    const img = feed[i]; if (!img) return;
+    const a = document.createElement('article');
+    a.className = 'ig-card';
+    a.innerHTML = `<header><span class="ava"><img src="assets/img/ig/gshock-wordmark.png" alt=""></span>gshock_casio_official ${ver}</header>`
+      + `<img src="${img.getAttribute('src')}" alt="${img.alt}" loading="lazy">`;
+    wrap.appendChild(a);
+  });
+})();
+
+/* reels: story-style progress bar follows the video */
+document.querySelectorAll('.rl-media video').forEach(v => {
+  const bar = v.parentElement.querySelector('.rl-prog i');
+  v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+});

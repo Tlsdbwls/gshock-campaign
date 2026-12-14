@@ -54,14 +54,13 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-media"><img src="assets/img/giant-watch.jpg" alt="잔디 언덕 위 거대한 오렌지 G-SHOCK과 그 위에서 쉬는 청년들" fetchpriority="high"></div>
-  <div class="hero-top"><span>G-SHOCK / Campaign 2026</span><span class="hide-m">01 / 03</span></div>
   <h1 class="hero-title">
     <span class="line"><span>BUILT TOUGH.</span></span>
     <span class="line o"><span>LIVE FREE.</span></span>
   </h1>
   <div class="hero-bottom">
     <p class="hero-ko">강인함이 만들어낸 자유.</p>
-    <a href="#campaign" class="btn">Explore the campaign <span>↗</span></a>
+
     <span class="scroll-cue">Scroll to explore ↓</span>
   </div>
 </section>
@@ -75,6 +74,44 @@
   </div>
 </div>
 
+<!-- BACKGROUND : brand story (heritage moved up) -->
+<section class="sec light heritage" id="background">
+  <div class="wrap">
+    <div class="ov-grid">
+      <div class="ov-text">
+        <span class="kicker dark-k">Background — Tough since 1983</span>
+        <h2 class="statement reveal">떨어뜨려 깨진 시계 하나에서 시작됐다.<br><span class="muted">‘절대 깨지지 않는 시계’를 만들기 위해.</span></h2>
+        <p class="ov-p reveal">시계를 떨어뜨려 깨뜨린 엔지니어 이베 키쿠오는 ‘깨지지 않는 시계’를 만들기로 했다. 10m 낙하, 10bar 방수, 10년 배터리의 Triple 10. 200개가 넘는 시제품 끝에 첫 모델 DW-5000C가 태어났다.</p>
+      </div>
+      <figure class="ov-dw reveal">
+        <img src="assets/img/dw-5000c.jpg" alt="1983년 첫 G-SHOCK DW-5000C" loading="lazy">
+        <figcaption><b>DW-5000C, 1983</b><span>Photo: Stollenbaeck / CC BY-SA 4.0</span></figcaption>
+      </figure>
+    </div>
+    <ul class="stats">
+      <li class="reveal"><b data-count="10" data-suffix="M">10M</b><span>낙하 테스트</span></li>
+      <li class="reveal"><b data-count="10" data-suffix="BAR">10BAR</b><span>방수</span></li>
+      <li class="reveal"><b data-count="10" data-suffix="YR">10YR</b><span>배터리 수명</span></li>
+      <li class="reveal"><b data-count="160" data-suffix="M+">160M+</b><span>전 세계 누적 출하</span></li>
+    </ul>
+    <p class="ov-note reveal">90년대 스케이트, 힙합, 스트리트 패션과 만나며 기능 시계를 넘어 패션 아이콘이 됐다.</p>
+  </div>
+</section>
+
+<!-- WHY G-SHOCK -->
+<section class="sec dark why">
+  <div class="wrap camp">
+    <div class="camp-text">
+      <span class="kicker">Why G-SHOCK</span>
+      <h2 class="display reveal">SAME CORE.<br><span class="o">NEW VOICE.</span></h2>
+      <p class="lead reveal">40년 넘게 지켜 온 ‘Absolute Toughness’.</p>
+      <p class="reveal">카시오가 과제로 밝힌 ‘청년층 재확보’에 맞춰, 본질은 지키고 말하는 방식만 새롭게 바꾼다.</p>
+    </div>
+    <div class="why-img reveal"><img src="assets/img/ov-pool.webp" alt="수영장 가장자리에서 물에 손을 담근 친구들, 손목에 오렌지 G-SHOCK" loading="lazy"></div>
+  </div>
+</section>
+
+
 <!-- 01 THE CAMPAIGN -->
 <section class="sec dark campaign" id="campaign">
   <div class="wrap camp">
@@ -83,7 +120,7 @@
       <h2 class="display reveal">THE FREEDOM<br>TO <span class="o">MOVE.</span></h2>
       <p class="lead reveal">마음껏 구르고, 뛰고, 부딪혀도.<br>너의 자유는 계속된다.</p>
       <p class="reveal">G-SHOCK은 원래 마음껏 노는 사람들의 시계였어. 튼튼하다는 이유 하나로 스케이터들이 손목에 찼고, 거리와 음악과 패션을 지나 지금 여기까지 왔지. 시계 걱정은 내려놓고 — 뛰고, 넘어지고, 웃어. 그게 우리가 강해진 이유니까.</p>
-      <a href="#moments" class="link-arrow reveal">Discover the story <span>↗</span></a>
+
     </div>
     <div class="camp-img reveal"><img src="assets/img/hero-grass.jpg" alt="잔디 위에 누워 오렌지 G-SHOCK을 찬 인물" loading="lazy"></div>
   </div>
@@ -92,11 +129,19 @@
 <!-- SYMBOL MOMENT -->
 <section class="symbol" id="identity">
   <div class="logo-stage" id="logoStage">
-    <svg class="lm" viewBox="-40 -40 687 682" role="img" aria-label="BUILT TOUGH. LIVE FREE. 캠페인 심볼">
-      <g class="lm-g"><use href="#markPath" class="lm-path"/></g>
-    </svg>
-    <div class="lm-flash"></div>
-    <div class="lm-streaks"><i></i><i></i><i></i></div>
+    <!-- symbol motion: draw -> charge (fill wipes left to right) -> strike -> thrust -->
+    <div class="e-cam">
+      <i class="e-ring"></i><i class="e-ring"></i>
+      <div class="e-echo" aria-hidden="true"><svg viewBox="-20 -20 647 642"><path data-mark/></svg></div>
+      <div class="e-echo" aria-hidden="true"><svg viewBox="-20 -20 647 642"><path data-mark/></svg></div>
+      <div class="e-echo" aria-hidden="true"><svg viewBox="-20 -20 647 642"><path data-mark/></svg></div>
+      <div class="e-sym" role="img" aria-label="BUILT TOUGH. LIVE FREE. 캠페인 심볼">
+        <svg viewBox="-20 -20 647 642"><path class="e-line" data-mark pathLength="1"/></svg>
+        <svg viewBox="-20 -20 647 642" class="e-fill"><path data-mark/></svg>
+      </div>
+      <i class="e-bar" style="top:40%"></i><i class="e-bar" style="top:47%"></i><i class="e-bar" style="top:53%;height:7px"></i><i class="e-bar" style="top:60%"></i>
+    </div>
+    <div class="e-flash"></div>
   </div>
   <div class="symbol-copy">
     <p class="sym-line reveal"><span>번개처럼 단단하게.</span><span>화살처럼 자유롭게.</span></p>
@@ -184,6 +229,31 @@
   </div>
 </section>
 
+<!-- MOODBOARD (visual guide) -->
+<section class="sec dark mood-sec">
+  <div class="wrap">
+    <span class="kicker">Visual guide — Moodboard</span>
+    <h2 class="display sm reveal">SKY. GRASS. <span class="o">ORANGE.</span></h2>
+    <div class="mood">
+      <div class="mood-col">
+        <img class="reveal r45" src="assets/img/mood/mood-01.webp" alt="" loading="lazy">
+        <img class="reveal r11" src="assets/img/mood/mood-08.webp" alt="" loading="lazy">
+        <img class="reveal r45" src="assets/img/mood/mood-04.webp" alt="" loading="lazy">
+      </div>
+      <div class="mood-col">
+        <img class="reveal r11 r-c" src="assets/img/ov-grass-watch.webp" alt="" loading="lazy">
+        <img class="reveal r45" src="assets/img/mood/mood-03.webp" alt="" loading="lazy">
+        <img class="reveal r45" src="assets/img/mood/mood-07.webp" alt="" loading="lazy">
+      </div>
+      <div class="mood-col">
+        <img class="reveal r45" src="assets/img/mood/mood-02.webp" alt="" loading="lazy">
+        <img class="reveal r11" src="assets/img/mood/mood-05.webp" alt="" loading="lazy">
+        <img class="reveal r45" src="assets/img/mood/mood-06.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- COLOR -->
 <section class="sec dark color" id="color">
   <div class="wrap">
@@ -228,19 +298,6 @@
   <div class="toast" id="toast">Copied</div>
 </section>
 
-<!-- HERITAGE -->
-<section class="sec light heritage">
-  <div class="wrap">
-    <span class="kicker dark-k">Tough since 1983</span>
-    <h2 class="statement reveal">떨어뜨려 깨진 시계 하나에서 시작됐다.<br><span class="muted">‘절대 깨지지 않는 시계’를 만들기 위해.</span></h2>
-    <ul class="stats">
-      <li class="reveal"><b data-count="10" data-suffix="M">10M</b><span>낙하 테스트</span></li>
-      <li class="reveal"><b data-count="10" data-suffix="BAR">10BAR</b><span>방수</span></li>
-      <li class="reveal"><b data-count="10" data-suffix="YR">10YR</b><span>배터리 수명</span></li>
-      <li class="reveal"><b data-count="160" data-suffix="M+">160M+</b><span>전 세계 누적 출하</span></li>
-    </ul>
-  </div>
-</section>
 
 <!-- 03 THE COLLECTION -->
 <section class="collection" id="collection">
@@ -254,7 +311,7 @@
         <li><b>Water</b><span>Resist</span></li>
         <li><b>Clear</b><span>Orange</span></li>
       </ul>
-      <a href="#popup" class="btn dark reveal">Find your G-SHOCK <span>↗</span></a>
+
     </div>
     <div class="coll-img">
       <img src="assets/img/hand-cutout.png" alt="오렌지 클리어 G-SHOCK을 움켜쥔 손" loading="lazy">
@@ -372,7 +429,7 @@
         </div>
         <div class="lt-base"></div>
       </div>
-      <div class="mock-cap"><b>Web — Main page</b><span>Hero · The Campaign · The Collection · Your Moments</span><em>자동으로 한 번 보여준 뒤, 화면 위에서 마우스 휠로 직접 스크롤해 볼 수 있습니다</em></div>
+      <div class="mock-cap"><b>Web — Main page</b><span>Hero · The Campaign · The Collection · Your Moments</span></div>
     </div>
 
     <div class="mo-mock">
@@ -391,17 +448,106 @@
       <h2 class="display reveal">#BUILTTOUGH<br><span class="o">LIVEFREE</span></h2>
       <p class="lead reveal">너의 가장 자유로운 순간을 태그해줘.</p>
     </div>
-    <div class="share-grid">
-      <div class="tall reveal"><img src="assets/img/story-laugh.jpg" alt="" loading="lazy"></div>
-      <div class="grid9">
-        <img src="assets/img/arm-watch.jpg" alt="" loading="lazy">
-        <img src="assets/img/kv-orange.jpg" alt="" loading="lazy">
-        <img src="assets/img/giant-watch-v.jpg" alt="" loading="lazy">
-        <img src="assets/img/story-watch.jpg" alt="" loading="lazy">
-        <img src="assets/img/cart.jpg" alt="" loading="lazy">
-        <img src="assets/img/hand-white.jpg" alt="" loading="lazy">
+    <div class="ig-stage">
+      <!-- PROFILE -->
+      <figure class="ig-col reveal">
+        <div class="ig-phone">
+          <div class="ig-screen ig-light">
+            <div class="ig-status"><b>9:41</b><span class="ig-island"></span><span class="ig-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 6.9a6.4 6.4 0 0 1 9 0l-1.4 1.4a4.4 4.4 0 0 0-6.2 0zM1.3 4.7a9.5 9.5 0 0 1 13.4 0l-1.4 1.4a7.5 7.5 0 0 0-10.6 0z"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+            <div class="ig-top">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>
+              <b class="ig-user">gshock_casio_official <svg class="ig-ver" viewBox="0 0 40 40"><path d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg></b>
+              <svg class="ic" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg>
+              <svg class="ic dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+            </div>
+            <div class="ig-prof">
+              <div class="ig-ava"><img src="assets/img/ig/gshock-wordmark.png" alt="G-SHOCK"></div>
+              <div class="ig-meta">
+                <b class="ig-name">CASIO G-SHOCK</b>
+                <ul class="ig-stats"><li><b>2817</b>posts</li><li><b>162.2만</b>followers</li><li><b>51</b>following</li></ul>
+              </div>
+            </div>
+            <div class="ig-bio">
+              <p>Instagram account of CASIO G-SHOCK.</p>
+              <p class="ig-blue">#gshock #casio</p>
+              <p class="ig-link"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>gshock.casio.com/intl</p>
+            </div>
+            <div class="ig-tabs" role="tablist">
+              <button class="on" role="tab" aria-selected="true" data-tab="grid" aria-label="게시물"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></svg></button>
+              <button role="tab" aria-selected="false" data-tab="reels" aria-label="릴스"><svg class="ln" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5l4.3-2.5z" class="fl"/></svg></button>
+              <button role="tab" aria-selected="false" data-tab="tagged" aria-label="태그됨" disabled><svg class="ln" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10.5" r="3"/><path d="M6.5 21a6 6 0 0 1 11 0"/></svg></button>
+            </div>
+            <div class="ig-panels">
+              <div class="ig-grid" data-panel="grid">
+                <img src="assets/img/ig/feed-07.webp" alt="피드 01" loading="lazy">
+                <img src="assets/img/ig/feed-06.webp" alt="피드 02" loading="lazy">
+                <img src="assets/img/ig/feed-05.png" alt="피드 03" loading="lazy">
+                <img src="assets/img/ig/feed-04.webp" alt="피드 04" loading="lazy">
+                <img src="assets/img/ig/feed-03.png" alt="피드 05" loading="lazy">
+                <img src="assets/img/ig/feed-02.webp" alt="피드 06" loading="lazy">
+                <img src="assets/img/ig/feed-01.webp" alt="피드 07" loading="lazy">
+                <img src="assets/img/ig/feed-09.webp" alt="피드 08" loading="lazy">
+                <img src="assets/img/ig/feed-08.webp" alt="피드 09" loading="lazy">
+              </div>
+              <div class="ig-grid reels" data-panel="reels" hidden>
+                <video src="assets/video/reel-01.mp4" muted loop playsinline preload="metadata"></video>
+                <video src="assets/video/reel-02.mp4" muted loop playsinline preload="metadata"></video>
+                <video src="assets/video/reel-03.mp4" muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <nav class="ig-nav">
+              <svg viewBox="0 0 24 24" class="fill"><path d="M3 10.5 12 3l9 7.5V21h-6v-6.5H9V21H3z"/></svg>
+              <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5"/><path d="M10 12v5l4.3-2.5z" class="fl"/></svg>
+              <span class="ig-me"><img src="assets/img/ig/feed-07.webp" alt=""><i></i></span>
+            </nav>
+            <span class="ig-home"></span>
+          </div>
+        </div>
+      </figure>
+
+      <!-- FEED POSTS : each post at the real 4:5 feed ratio -->
+      <div class="ig-posts-wrap reveal">
+        <div class="ig-cards" id="igPosts" aria-label="인스타그램 피드 게시물"></div>
       </div>
-      <div class="tall reveal"><img src="assets/img/story-skate.jpg" alt="" loading="lazy"></div>
+    </div>
+
+    <!-- REELS : phone screen with story-style UI; video keeps its full 9:16 frame -->
+    <div class="ig-reels">
+      <figure class="ig-col reveal">
+        <div class="rl-phone"><div class="rl-screen">
+          <div class="rl-status"><b>9:41</b><span class="rl-island"></span><span class="ig-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><b class="rl-5g">5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".5"/></svg></span></div>
+          <div class="rl-media">
+            <video src="assets/video/reel-01.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="rl-prog"><i></i></div>
+            <div class="rl-head"><span class="rl-ava"><img src="assets/img/ig/gshock-wordmark.png" alt=""></span><b>gshock_casio_official</b><em>3h</em><span class="rl-dots">···</span><svg class="rl-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></div>
+          </div>
+          <div class="rl-reply"><span>gshock_casio_official님에게 답장하기...</span><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 13M21 3l-7 18-4-8-8-4z"/></svg></div>
+        </div></div>
+      </figure>
+      <figure class="ig-col reveal">
+        <div class="rl-phone"><div class="rl-screen">
+          <div class="rl-status"><b>9:41</b><span class="rl-island"></span><span class="ig-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><b class="rl-5g">5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".5"/></svg></span></div>
+          <div class="rl-media">
+            <video src="assets/video/reel-02.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="rl-prog"><i></i></div>
+            <div class="rl-head"><span class="rl-ava"><img src="assets/img/ig/gshock-wordmark.png" alt=""></span><b>gshock_casio_official</b><em>3h</em><span class="rl-dots">···</span><svg class="rl-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></div>
+          </div>
+          <div class="rl-reply"><span>gshock_casio_official님에게 답장하기...</span><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 13M21 3l-7 18-4-8-8-4z"/></svg></div>
+        </div></div>
+      </figure>
+      <figure class="ig-col reveal">
+        <div class="rl-phone"><div class="rl-screen">
+          <div class="rl-status"><b>9:41</b><span class="rl-island"></span><span class="ig-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><b class="rl-5g">5G</b><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="1.6"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".5"/></svg></span></div>
+          <div class="rl-media">
+            <video src="assets/video/reel-03.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="rl-prog"><i></i></div>
+            <div class="rl-head"><span class="rl-ava"><img src="assets/img/ig/gshock-wordmark.png" alt=""></span><b>gshock_casio_official</b><em>3h</em><span class="rl-dots">···</span><svg class="rl-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></div>
+          </div>
+          <div class="rl-reply"><span>gshock_casio_official님에게 답장하기...</span><svg viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 13M21 3l-7 18-4-8-8-4z"/></svg></div>
+        </div></div>
+      </figure>
     </div>
   </div>
 </section>
